@@ -5,8 +5,10 @@
   --brass: #b5a17b;
   --line: #d6ccb8;
   --muted: #6d624e;
-  --latin: "Cormorant Garamond", Georgia, serif;
-  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, "Yu Mincho", serif;
+  --latin: 'Cormorant Garamond', Georgia, serif;
+  --serif:
+    'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', SimSun, 'Yu Mincho',
+    serif;
   background: var(--paper);
   color: var(--ink);
   min-height: 100vh;
@@ -16,7 +18,13 @@
   overflow-wrap: anywhere;
 }
 
-:global(.dark) .archive { --paper: #202820; --ink: #e7dfce; --green: #c7d6bd; --line: #536052; --muted: #c4baa3; }
+:global(.dark) .archive {
+  --paper: #202820;
+  --ink: #e7dfce;
+  --green: #c7d6bd;
+  --line: #536052;
+  --muted: #c4baa3;
+}
 
 .archive :global(a) {
   color: inherit;
@@ -26,7 +34,7 @@
 .archive :global(summary:hover),
 .archive :global(button:hover) {
   text-decoration: underline;
-  text-underline-offset: .25em;
+  text-underline-offset: 0.25em;
 }
 
 .archive :global(:focus-visible) {
@@ -73,9 +81,9 @@
 .archive :global(.eg-brand) {
   display: inline-flex;
   align-items: center;
-  gap: .65rem;
+  gap: 0.65rem;
   margin-right: auto;
-  letter-spacing: .07em;
+  letter-spacing: 0.07em;
 }
 
 .archive :global(.eg-brand b) {
@@ -94,13 +102,13 @@
   color: var(--ink);
   min-width: 10rem;
   border: 1px solid var(--line);
-  padding: .6rem;
+  padding: 0.6rem;
 }
 
 .archive :global(.eg-submenu a),
 .archive :global(.eg-toc nav a) {
   display: block;
-  padding: .3rem;
+  padding: 0.3rem;
 }
 
 .archive :global(.eg-toggle) {
@@ -124,20 +132,27 @@
 .archive :global(.eg-hero) {
   isolation: isolate;
   border: 4px double var(--brass);
-  background: radial-gradient(ellipse at center, transparent 60%, #b5a17b12);
   overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive :global(.eg-footer *),
+  .archive :global(.eg-bar *) {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 .archive :global(.eg-hero::before),
 .archive :global(.eg-hero::after) {
-  content: "";
+  content: '';
   position: absolute;
   bottom: -5%;
   width: 25%;
   height: 105%;
   background: url('/evergreen/bough.svg') no-repeat bottom left / contain;
   left: -1%;
-  opacity: .63;
+  opacity: 0.63;
   z-index: -1;
 }
 
@@ -163,26 +178,28 @@
 .archive :global(.eg-kicker),
 .archive :global(.eg-card-meta) {
   display: block;
-  font: 11px/1.5 Georgia, serif;
-  letter-spacing: .18em;
+  font:
+    11px/1.5 Georgia,
+    serif;
+  letter-spacing: 0.18em;
   color: var(--muted);
 }
 
 .archive :global(.eg-hero h1),
 .archive :global(.eg-title h1) {
-  font: 500 clamp(2rem,5vw,3.65rem)/1.35 var(--serif);
-  letter-spacing: .07em;
-  margin: .12em 0;
+  font: 500 clamp(2rem, 5vw, 3.65rem)/1.35 var(--serif);
+  letter-spacing: 0.07em;
+  margin: 0.12em 0;
 }
 
 .archive :global(.eg-hero i) {
   display: block;
-  font: italic clamp(20px,3vw,32px)/1.25 var(--latin);
+  font: italic clamp(20px, 3vw, 32px)/1.25 var(--latin);
 }
 
 .archive :global(.eg-hero p) {
-  max-width: min(600px,72%);
-  margin: .85rem auto 0;
+  max-width: min(600px, 72%);
+  margin: 0.85rem auto 0;
   font-size: 14px;
   color: var(--muted);
 }
@@ -207,8 +224,8 @@
 .archive :global(.eg-heading h1),
 .archive :global(.eg-heading h2),
 .archive :global(.eg-month h2) {
-  font: 500 clamp(1.5rem,3vw,2rem)/1.5 var(--serif);
-  letter-spacing: .06em;
+  font: 500 clamp(1.5rem, 3vw, 2rem)/1.5 var(--serif);
+  letter-spacing: 0.06em;
   color: var(--green);
 }
 
@@ -227,7 +244,7 @@
 
 .archive :global(.eg-grid) {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -256,13 +273,13 @@
 }
 
 .archive :global(.eg-plate) {
-  width: min(205px,90%);
+  width: min(205px, 90%);
   height: 95px;
 }
 
 .archive :global(.eg-card h3) {
   font: 500 23px/1.4 var(--serif);
-  letter-spacing: .12em;
+  letter-spacing: 0.12em;
 }
 
 .archive :global(.eg-card i) {
@@ -301,7 +318,9 @@
 }
 
 .archive :global(.eg-rows time) {
-  font: 14px Georgia,serif;
+  font:
+    14px Georgia,
+    serif;
 }
 
 .archive :global(.eg-post-title) {
@@ -338,7 +357,7 @@
 
 .archive :global(.eg-reader .notion) {
   font-family: var(--serif);
-  font-size: clamp(17px,2vw,18px);
+  font-size: clamp(17px, 2vw, 18px);
   line-height: 1.9;
   color: var(--ink);
   background: transparent;
@@ -346,7 +365,7 @@
 }
 
 .archive :global(.eg-reader .notion-text) {
-  margin-block: .55em;
+  margin-block: 0.55em;
 }
 
 .archive :global(.eg-reader .notion-quote) {
@@ -418,79 +437,80 @@
   margin-block: 28px;
 }
 
-:global(.dark) .archive :global(.eg-plate), :global(.dark) .archive :global(.eg-seal), :global(.dark) .archive :global(.eg-hero)::before, :global(.dark) .archive :global(.eg-hero)::after { filter: invert(.85) sepia(.4); }
+:global(.dark) .archive :global(.eg-plate),
+:global(.dark) .archive :global(.eg-seal),
+:global(.dark) .archive :global(.eg-hero)::before,
+:global(.dark) .archive :global(.eg-hero)::after {
+  filter: invert(0.85) sepia(0.4);
+}
 
 @media (max-width: 720px) {
+  .archive :global(.eg-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
 
-.archive :global(.eg-grid) {
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 10px;
-}
+  .archive :global(.eg-toggle) {
+    display: block;
+    padding-block: 11px;
+  }
 
-.archive :global(.eg-toggle) {
-  display: block;
-  padding-block: 11px;
-}
+  .archive :global(#eg-nav) {
+    display: none;
+  }
 
-.archive :global(#eg-nav) {
-  display: none;
-}
+  .archive :global(#eg-nav.eg-open) {
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 12px 5%;
+    background: #253b30;
+  }
 
-.archive :global(#eg-nav.eg-open) {
-  display: flex;
-  align-items: stretch;
-  flex-direction: column;
-  gap: 0;
-  position: absolute;
-  inset: 100% 0 auto;
-  padding: 12px 5%;
-  background: #253b30;
-}
+  .archive :global(#eg-nav a),
+  .archive :global(#eg-nav summary) {
+    display: block;
+    padding-block: 10px;
+  }
 
-.archive :global(#eg-nav a),
-.archive :global(#eg-nav summary) {
-  display: block;
-  padding-block: 10px;
-}
+  .archive :global(.eg-submenu) {
+    position: static;
+  }
 
-.archive :global(.eg-submenu) {
-  position: static;
-}
+  .archive :global(.eg-card) {
+    padding: 10px;
+  }
 
-.archive :global(.eg-card) {
-  padding: 10px;
-}
+  .archive :global(.eg-card h3) {
+    font-size: 20px;
+  }
 
-.archive :global(.eg-card h3) {
-  font-size: 20px;
-}
+  .archive :global(.eg-hero::before),
+  .archive :global(.eg-hero::after) {
+    width: 18%;
+    opacity: 0.4;
+  }
 
-.archive :global(.eg-hero::before),
-.archive :global(.eg-hero::after) {
-  width: 18%;
-  opacity: .4;
-}
+  .archive :global(.eg-rows li) {
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+  }
 
-.archive :global(.eg-rows li) {
-  grid-template-columns: 1fr auto;
-  gap: 5px;
-}
+  .archive :global(.eg-post-title) {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
 
-.archive :global(.eg-post-title) {
-  grid-row: 1;
-  grid-column: 1 / -1;
-}
-
-.archive :global(.eg-heading i) {
-  font-size: 14px;
-}
-
+  .archive :global(.eg-heading i) {
+    font-size: 14px;
+  }
 }
 
 @media (max-width: 340px) {
-
-.archive :global(.eg-grid) {
-  grid-template-columns: 1fr;
-}
-
+  .archive :global(.eg-grid) {
+    grid-template-columns: 1fr;
+  }
 }

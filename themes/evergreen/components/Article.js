@@ -2,50 +2,92 @@ import SmartLink from '@/components/SmartLink'
 import NotionPage from '@/components/NotionPage'
 import { AdSlot } from '@/components/GoogleAdsense'
 import { siteConfig } from '@/lib/config'
-import { useGlobal } from '@/lib/global'
+import ArticleLock from '@/components/ArticleLock'
 import { uuidToId } from 'notion-utils'
 import dynamic from 'next/dynamic'
-import { useState } from 'react'
+
 import { Rows, Terms } from './Posts'
 
 const Comment = dynamic(() => import('@/components/Comment'), { ssr: false })
 const ShareBar = dynamic(() => import('@/components/ShareBar'), { ssr: false })
 const WWAds = dynamic(() => import('@/components/WWAds'), { ssr: false })
 
-function Locked({ validPassword }) {
-  const { locale } = useGlobal()
-  const [error, setError] = useState(false)
-  async function submit(event) {
-    event.preventDefault()
-    const password = event.currentTarget.elements.password.value
-    setError(!(await validPassword(password)))
-  }
-  return <form className="eg-form" onSubmit={submit}>
-    <label htmlFor="eg-password">{locale.COMMON.ARTICLE_LOCK_TIPS}</label>
-    <input id="eg-password" name="password" type="password" required />
-    <button>{locale.COMMON.SUBMIT}</button>
-    {error && <p role="alert">{locale.COMMON.PASSWORD_ERROR}</p>}
-  </form>
-}
-
-export default function Article({ post, lock, validPassword, prev, next, recommendPosts }) {
-  if (lock) return <Locked validPassword={validPassword} />
+export default function Article({
+  post,
+  lock,
+  validPassword,
+  unlockError,
+  prev,
+  next,
+  recommendPosts
+}) {
+  if (lock)
+    return (
+      <ArticleLock validPassword={validPassword} unlockError={unlockError} />
+    )
   if (!post) return null
   const isPost = post.type === 'Post'
-  return <article className="eg-reader">
-    <header className="eg-title"><span className="eg-kicker">{isPost ? 'ARCHIVE ENTRY' : 'EX LIBRIS'}</span><h1>{post.title}</h1>
-      {isPost && <div className="eg-terms"><time>{post.publishDay}</time><span>{siteConfig('AUTHOR')}</span><Terms values={post.category} type="category" /></div>}
-    </header>
-    {!!post.toc?.length && <details className="eg-toc"><summary>文章目录</summary><nav>{post.toc.map(item => <a key={item.id} href={'#' + uuidToId(item.id)} style={{paddingInlineStart: (item.indentLevel || 0) + 'em'}}>{item.text}</a>)}</nav></details>}
-    <WWAds orientation="horizontal" className="w-full" />
-    <div id="article-wrapper"><NotionPage post={post} /></div>
-    <div className="eg-terms"><Terms values={post.tags} type="tag" /></div>
-    <ShareBar post={post} /><AdSlot type="in-article" />
-    {isPost && <nav className="eg-pager" aria-label="相邻文章">
-      {prev && <SmartLink href={prev.href || '/' + prev.slug}>上一篇 · {prev.title}</SmartLink>}
-      {next && <SmartLink href={next.href || '/' + next.slug}>下一篇 · {next.title}</SmartLink>}
-    </nav>}
-    {isPost && !!recommendPosts?.length && <section><h2>相关文献</h2><Rows posts={recommendPosts} /></section>}
-    <Comment frontMatter={post} />
-  </article>
+  return (
+    <article className="eg-reader">
+      <header className="eg-title">
+        <span className="eg-kicker">
+          {isPost ? 'ARCHIVE ENTRY' : 'EX LIBRIS'}
+        </span>
+        <h1>{post.title}</h1>
+        {isPost && (
+          <div className="eg-terms">
+            <time>{post.publishDay}</time>
+            <span>{siteConfig('AUTHOR')}</span>
+            <Terms values={post.category} type="category" />
+          </div>
+        )}
+      </header>
+      {!!post.toc?.length && (
+        <details className="eg-toc">
+          <summary>文章目录</summary>
+          <nav>
+            {post.toc.map((item) => (
+              <a
+                key={item.id}
+                href={'#' + uuidToId(item.id)}
+                style={{ paddingInlineStart: (item.indentLevel || 0) + 'em' }}
+              >
+                {item.text}
+              </a>
+            ))}
+          </nav>
+        </details>
+      )}
+      <WWAds orientation="horizontal" className="w-full" />
+      <div id="article-wrapper">
+        <NotionPage post={post} />
+      </div>
+      <div className="eg-terms">
+        <Terms values={post.tags} type="tag" />
+      </div>
+      <ShareBar post={post} />
+      <AdSlot type="in-article" />
+      {isPost && (
+        <nav className="eg-pager" aria-label="相邻文章">
+          {prev && (
+            <SmartLink href={prev.href || '/' + prev.slug}>
+              上一篇 · {prev.title}
+            </SmartLink>
+          )}
+          {next && (
+            <SmartLink href={next.href || '/' + next.slug}>
+              下一篇 · {next.title}
+            </SmartLink>
+          )}
+        </nav>
+      )}
+      {isPost && !!recommendPosts?.length && (
+        <section>
+          <h2>相关文献</h2>
+          <Rows posts={recommendPosts} />
+        </section>
+      )}
+      <Comment frontMatter={post} />
+    </article>
+  )
 }
