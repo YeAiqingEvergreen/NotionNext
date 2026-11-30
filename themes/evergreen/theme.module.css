@@ -1,0 +1,496 @@
+.archive {
+  --paper: #f1ebdd;
+  --ink: #34332d;
+  --green: #253b30;
+  --brass: #b5a17b;
+  --line: #d6ccb8;
+  --muted: #6d624e;
+  --latin: "Cormorant Garamond", Georgia, serif;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, "Yu Mincho", serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font: 16px/1.65 var(--serif);
+  overflow-wrap: anywhere;
+}
+
+:global(.dark) .archive { --paper: #202820; --ink: #e7dfce; --green: #c7d6bd; --line: #536052; --muted: #c4baa3; }
+
+.archive :global(a) {
+  color: inherit;
+}
+
+.archive :global(a:hover),
+.archive :global(summary:hover),
+.archive :global(button:hover) {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.archive :global(:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.archive :global(summary),
+.archive :global(button) {
+  cursor: pointer;
+}
+
+.archive :global(.eg-bar) {
+  background: #253b30;
+  color: #f1ebdd;
+  border-bottom: 3px double #b5a17b;
+  position: relative;
+  z-index: 5;
+}
+
+.archive :global(.eg-bar-inner),
+.archive :global(.eg-main),
+.archive :global(.eg-footer) {
+  width: min(1080px, 90%);
+  margin-inline: auto;
+}
+
+.archive :global(.eg-bar-inner),
+.archive :global(#eg-nav),
+.archive :global(.eg-footer),
+.archive :global(.eg-terms),
+.archive :global(.eg-pager) {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.archive :global(.eg-bar-inner) {
+  min-height: 62px;
+  font-size: 15px;
+}
+
+.archive :global(.eg-brand) {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  margin-right: auto;
+  letter-spacing: .07em;
+}
+
+.archive :global(.eg-brand b) {
+  font: italic 22px var(--latin);
+  border: 1px solid #b5a17b;
+  padding: 1px 6px;
+}
+
+.archive :global(#eg-nav details) {
+  position: relative;
+}
+
+.archive :global(.eg-submenu) {
+  position: absolute;
+  background: var(--paper);
+  color: var(--ink);
+  min-width: 10rem;
+  border: 1px solid var(--line);
+  padding: .6rem;
+}
+
+.archive :global(.eg-submenu a),
+.archive :global(.eg-toc nav a) {
+  display: block;
+  padding: .3rem;
+}
+
+.archive :global(.eg-toggle) {
+  display: none;
+}
+
+.archive :global(.eg-main) {
+  padding: clamp(20px, 3vw, 40px) 0 60px;
+  flex: 1;
+  min-width: 0;
+}
+
+.archive :global(.eg-hero),
+.archive :global(.eg-title) {
+  text-align: center;
+  position: relative;
+  color: var(--green);
+  padding: 28px 20px;
+}
+
+.archive :global(.eg-hero) {
+  isolation: isolate;
+  border: 4px double var(--brass);
+  background: radial-gradient(ellipse at center, transparent 60%, #b5a17b12);
+  overflow: hidden;
+}
+
+.archive :global(.eg-hero::before),
+.archive :global(.eg-hero::after) {
+  content: "";
+  position: absolute;
+  bottom: -5%;
+  width: 25%;
+  height: 105%;
+  background: url('/evergreen/bough.svg') no-repeat bottom left / contain;
+  left: -1%;
+  opacity: .63;
+  z-index: -1;
+}
+
+.archive :global(.eg-hero::after) {
+  left: auto;
+  right: -1%;
+  transform: scaleX(-1);
+}
+
+.archive :global(.eg-seal),
+.archive :global(.eg-plate) {
+  display: block;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.archive :global(.eg-seal) {
+  height: 70px;
+  width: auto;
+  margin-bottom: 3px;
+}
+
+.archive :global(.eg-kicker),
+.archive :global(.eg-card-meta) {
+  display: block;
+  font: 11px/1.5 Georgia, serif;
+  letter-spacing: .18em;
+  color: var(--muted);
+}
+
+.archive :global(.eg-hero h1),
+.archive :global(.eg-title h1) {
+  font: 500 clamp(2rem,5vw,3.65rem)/1.35 var(--serif);
+  letter-spacing: .07em;
+  margin: .12em 0;
+}
+
+.archive :global(.eg-hero i) {
+  display: block;
+  font: italic clamp(20px,3vw,32px)/1.25 var(--latin);
+}
+
+.archive :global(.eg-hero p) {
+  max-width: min(600px,72%);
+  margin: .85rem auto 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.archive :global(.eg-heading) {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 32px 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 3px double var(--brass);
+}
+
+.archive :global(.eg-heading > div) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
+}
+
+.archive :global(.eg-heading h1),
+.archive :global(.eg-heading h2),
+.archive :global(.eg-month h2) {
+  font: 500 clamp(1.5rem,3vw,2rem)/1.5 var(--serif);
+  letter-spacing: .06em;
+  color: var(--green);
+}
+
+.archive :global(.eg-heading i),
+.archive :global(.eg-card i) {
+  font: italic 16px/1.45 var(--latin);
+  color: var(--muted);
+}
+
+.archive :global(.eg-heading a),
+.archive :global(.eg-access),
+.archive :global(.eg-pager),
+.archive :global(.eg-terms) {
+  font-size: 14px;
+}
+
+.archive :global(.eg-grid) {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 16px;
+}
+
+.archive :global(.eg-card) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid var(--line);
+  padding: 12px 18px 14px;
+  background: #b5a17b08;
+  color: var(--green);
+}
+
+.archive :global(.eg-card:hover) {
+  border-color: var(--brass);
+  background: #b5a17b15;
+  text-decoration: none;
+}
+
+.archive :global(.eg-card-meta) {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  font-size: 10px;
+}
+
+.archive :global(.eg-plate) {
+  width: min(205px,90%);
+  height: 95px;
+}
+
+.archive :global(.eg-card h3) {
+  font: 500 23px/1.4 var(--serif);
+  letter-spacing: .12em;
+}
+
+.archive :global(.eg-card i) {
+  margin-bottom: 12px;
+}
+
+.archive :global(.eg-access) {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  width: 75%;
+  padding-top: 7px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.archive :global(.eg-rows) {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.archive :global(.eg-rows li) {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr auto;
+  align-items: baseline;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+
+.archive :global(.eg-rows time),
+.archive :global(.eg-terms),
+.archive :global(.eg-footer),
+.archive :global(.eg-empty) {
+  color: var(--muted);
+}
+
+.archive :global(.eg-rows time) {
+  font: 14px Georgia,serif;
+}
+
+.archive :global(.eg-post-title) {
+  font-size: 19px;
+  color: var(--green);
+}
+
+.archive :global(.eg-footer) {
+  border-top: 3px double var(--brass);
+  padding: 20px 0 30px;
+  font-size: 13px;
+}
+
+.archive :global(.eg-footer > :first-child) {
+  margin-right: auto;
+}
+
+.archive :global(.eg-reader) {
+  max-width: 748px;
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.archive :global(.eg-title) {
+  padding: 40px 0 28px;
+  border-bottom: 3px double var(--brass);
+  margin-bottom: 25px;
+}
+
+.archive :global(.eg-title .eg-terms) {
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.archive :global(.eg-reader .notion) {
+  font-family: var(--serif);
+  font-size: clamp(17px,2vw,18px);
+  line-height: 1.9;
+  color: var(--ink);
+  background: transparent;
+  max-width: 100%;
+}
+
+.archive :global(.eg-reader .notion-text) {
+  margin-block: .55em;
+}
+
+.archive :global(.eg-reader .notion-quote) {
+  border-left: 2px solid var(--brass);
+  padding-inline-start: 1.2em;
+}
+
+.archive :global(.eg-reader .notion-callout) {
+  border: 1px solid var(--brass);
+  border-radius: 0;
+}
+
+.archive :global(.eg-reader .notion-table),
+.archive :global(.eg-reader .notion-simple-table),
+.archive :global(.eg-reader .notion-code),
+.archive :global(.eg-reader pre) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.archive :global(.eg-reader .notion-asset-caption) {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.archive :global(.eg-toc),
+.archive :global(.eg-pager) {
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+  margin-block: 20px;
+}
+
+.archive :global(.eg-pager) {
+  justify-content: space-between;
+}
+
+.archive :global(.eg-tags),
+.archive :global(.eg-form) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.archive :global(.eg-tags a) {
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--brass);
+}
+
+.archive :global(.eg-form input) {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--brass);
+  min-width: 0;
+  flex: 1;
+  padding: 10px;
+}
+
+.archive :global(.eg-form button),
+.archive :global(.eg-button) {
+  display: inline-block;
+  background: #253b30;
+  color: #f1ebdd;
+  padding: 10px 18px;
+}
+
+.archive :global(.eg-month) {
+  margin-block: 28px;
+}
+
+:global(.dark) .archive :global(.eg-plate), :global(.dark) .archive :global(.eg-seal), :global(.dark) .archive :global(.eg-hero)::before, :global(.dark) .archive :global(.eg-hero)::after { filter: invert(.85) sepia(.4); }
+
+@media (max-width: 720px) {
+
+.archive :global(.eg-grid) {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+}
+
+.archive :global(.eg-toggle) {
+  display: block;
+  padding-block: 11px;
+}
+
+.archive :global(#eg-nav) {
+  display: none;
+}
+
+.archive :global(#eg-nav.eg-open) {
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 0;
+  position: absolute;
+  inset: 100% 0 auto;
+  padding: 12px 5%;
+  background: #253b30;
+}
+
+.archive :global(#eg-nav a),
+.archive :global(#eg-nav summary) {
+  display: block;
+  padding-block: 10px;
+}
+
+.archive :global(.eg-submenu) {
+  position: static;
+}
+
+.archive :global(.eg-card) {
+  padding: 10px;
+}
+
+.archive :global(.eg-card h3) {
+  font-size: 20px;
+}
+
+.archive :global(.eg-hero::before),
+.archive :global(.eg-hero::after) {
+  width: 18%;
+  opacity: .4;
+}
+
+.archive :global(.eg-rows li) {
+  grid-template-columns: 1fr auto;
+  gap: 5px;
+}
+
+.archive :global(.eg-post-title) {
+  grid-row: 1;
+  grid-column: 1 / -1;
+}
+
+.archive :global(.eg-heading i) {
+  font-size: 14px;
+}
+
+}
+
+@media (max-width: 340px) {
+
+.archive :global(.eg-grid) {
+  grid-template-columns: 1fr;
+}
+
+}
