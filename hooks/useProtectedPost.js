@@ -1,12 +1,22 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import enUS from '@/lib/lang/en-US'
 
-export default function useProtectedPost(initialPost, router, locale = enUS, unlockUnavailable = false) {
-  const rateLimitMessage = locale.COMMON.POST_UNLOCK_RATE_LIMIT || enUS.COMMON.POST_UNLOCK_RATE_LIMIT
-  const unavailableMessage = locale.COMMON.POST_UNLOCK_UNAVAILABLE || enUS.COMMON.POST_UNLOCK_UNAVAILABLE
-  const networkMessage = locale.COMMON.POST_UNLOCK_NETWORK_ERROR || enUS.COMMON.POST_UNLOCK_NETWORK_ERROR
+export default function useProtectedPost(
+  initialPost,
+  router,
+  locale = enUS,
+  unlockUnavailable = false
+) {
+  const rateLimitMessage =
+    locale.COMMON.POST_UNLOCK_RATE_LIMIT || enUS.COMMON.POST_UNLOCK_RATE_LIMIT
+  const unavailableMessage =
+    locale.COMMON.POST_UNLOCK_UNAVAILABLE || enUS.COMMON.POST_UNLOCK_UNAVAILABLE
+  const networkMessage =
+    locale.COMMON.POST_UNLOCK_NETWORK_ERROR ||
+    enUS.COMMON.POST_UNLOCK_NETWORK_ERROR
   const [unlocked, setUnlocked] = useState(null)
   const [unlocking, setUnlocking] = useState(false)
+  const [checkedIdentity, setCheckedIdentity] = useState(null)
   const [unlockError, setUnlockError] = useState('')
   const request = useRef(null)
   const version = useRef(0)
@@ -14,9 +24,13 @@ export default function useProtectedPost(initialPost, router, locale = enUS, unl
   const identityRef = useRef(identity)
   identityRef.current = identity
 
-  const validPassword = useCallback(
-    async password => {
-      if (unlockUnavailable || !initialPost?.id || typeof password !== 'string' || !password)
+  const requestAccess = useCallback(
+    async (password, restore = false) => {
+      if (
+        unlockUnavailable ||
+        !initialPost?.id ||
+        (!restore && (typeof password !== 'string' || !password))
+      )
         return false
       request.current?.abort()
       const controller = new AbortController()
@@ -32,7 +46,7 @@ export default function useProtectedPost(initialPost, router, locale = enUS, unl
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               postId: initialPost.id,
-              password,
+              ...(restore ? { restore: true } : { password }),
               locale: router.locale
             }),
             cache: 'no-store',
@@ -47,9 +61,7 @@ export default function useProtectedPost(initialPost, router, locale = enUS, unl
         if (response.status === 401) return false
         if (!response.ok)
           throw new Error(
-            response.status === 429
-              ? 'RATE_LIMITED'
-              : 'UNAVAILABLE'
+            response.status === 429 ? 'RATE_LIMITED' : 'UNAVAILABLE'
           )
         const { post, prev, next, recommendPosts } = await response.json()
         if (
@@ -84,10 +96,26 @@ export default function useProtectedPost(initialPost, router, locale = enUS, unl
           setUnlocking(false)
       }
     },
-    [identity, initialPost?.id, router.locale, router.basePath, unlockUnavailable, rateLimitMessage, unavailableMessage, networkMessage]
+    [
+      identity,
+      initialPost?.id,
+      router.locale,
+      router.basePath,
+      unlockUnavailable,
+      rateLimitMessage,
+      unavailableMessage,
+      networkMessage
+    ]
+  )
+
+  const validPassword = useCallback(
+    (password) => requestAccess(password),
+    [requestAccess]
   )
 
   useEffect(() => {
+    const initialVersion = version.current
+    setCheckedIdentity(null)
     setUnlocked(null)
     setUnlocking(false)
     setUnlockError('')
@@ -98,56 +126,74 @@ export default function useProtectedPost(initialPost, router, locale = enUS, unl
     const unlockSavedPassword = async () => {
       await Promise.resolve()
       if (cancelled) return
-    let candidates = []
-    // Migrate existing password links/storage once, without saving new plaintext passwords.
-    try {
-      const url = new URL(window.location.href)
-      const storageKey = `password_${url.pathname}`
-      candidates.push(url.searchParams.get('password'))
-      if (url.searchParams.has('password')) {
-        url.searchParams.delete('password')
-        window.history.replaceState(
-          window.history.state,
-          '',
-          url.pathname + url.search + url.hash
-        )
-      }
+      let candidates = []
+      // Migrate existing password links/storage once, without saving new plaintext passwords.
       try {
-        candidates.push(
-          localStorage.getItem(storageKey),
-          localStorage.getItem('password_default')
-        )
-        localStorage.removeItem(storageKey)
-        localStorage.removeItem('password_default')
+        const url = new URL(window.location.href)
+        const storageKey = `password_${url.pathname}`
+        candidates.push(url.searchParams.get('password'))
+        if (url.searchParams.has('password')) {
+          url.searchParams.delete('password')
+          window.history.replaceState(
+            window.history.state,
+            '',
+            url.pathname + url.search + url.hash
+          )
+        }
+        try {
+          candidates.push(
+            localStorage.getItem(storageKey),
+            localStorage.getItem('password_default')
+          )
+          localStorage.removeItem(storageKey)
+          localStorage.removeItem('password_default')
+        } catch {
+          /* Storage may be disabled. Manual unlock still works. */
+        }
       } catch {
-        /* Storage may be disabled. Manual unlock still works. */
+        /* No valid browser URL; use the password form. */
       }
-    } catch {
-      /* No valid browser URL; use the password form. */
-    }
-    candidates = [...new Set(candidates.filter(Boolean))]
+      candidates = [...new Set(candidates.filter(Boolean))]
+      if (cancelled || version.current !== initialVersion) return
       for (const password of candidates) {
-        if (cancelled || (await validPassword(password))) break
+        if (cancelled || (await validPassword(password))) return
       }
+      if (!cancelled && !unlockUnavailable) await requestAccess(undefined, true)
     }
-    unlockSavedPassword()
+    unlockSavedPassword().finally(() => {
+      if (!cancelled) setCheckedIdentity(identity)
+    })
     return () => {
       cancelled = true
       version.current++
       request.current?.abort()
     }
-  }, [identity, initialPost?.password, validPassword])
+  }, [
+    identity,
+    initialPost?.password,
+    validPassword,
+    requestAccess,
+    unlockUnavailable
+  ])
 
   const authorizedPost = unlocked?.identity === identity ? unlocked.post : null
   return {
-    ...(authorizedPost ? {
-      prev: unlocked.prev,
-      next: unlocked.next,
-      recommendPosts: unlocked.recommendPosts
-    } : {}),
+    ...(authorizedPost
+      ? {
+          prev: unlocked.prev,
+          next: unlocked.next,
+          recommendPosts: unlocked.recommendPosts
+        }
+      : {}),
     post: authorizedPost || initialPost,
     lock: Boolean(initialPost?.password && !authorizedPost),
     validPassword,
+    checkingGrant: Boolean(
+      initialPost?.password &&
+      !unlockUnavailable &&
+      checkedIdentity !== identity &&
+      !authorizedPost
+    ),
     unlocking,
     unlockError
   }

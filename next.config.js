@@ -403,7 +403,13 @@ const nextConfig = {
         //   }
       ]
     },
-  webpack: (config, { dev, isServer }) => {
+  webpack: (config, { dev, isServer, webpack }) => {
+    // A private per-build fallback works across serverless cold starts.
+    if (isServer) {
+      config.plugins.push(new webpack.DefinePlugin({
+        'process.env.POST_GRANT_BUILD_KEY': JSON.stringify(require('node:crypto').randomBytes(32).toString('hex'))
+      }))
+    }
     config.ignoreWarnings = [
       ...(config.ignoreWarnings || []),
       {

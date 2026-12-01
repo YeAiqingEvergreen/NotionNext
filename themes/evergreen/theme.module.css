@@ -510,7 +510,7 @@
     gap: 5px;
   }
 
-  .archive :global(.eg-post-title) {
+  .archive :global(.eg-entry) {
     grid-row: 1;
     grid-column: 1 / -1;
   }
@@ -696,4 +696,32 @@
   .archive :global(#eg-nav.eg-open) {
     transform: none;
   }
+}
+
+.archive :global(.eg-entry) {
+  min-width: 0;
+}
+.archive :global(.eg-summary) {
+  margin-top: 0.45em;
+  font: 400 15px/1.65 var(--serif);
+  color: var(--muted);
+  white-space: pre-line;
+}
+.archive :global(.eg-entry .eg-summary) {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.archive :global(.eg-title .eg-summary) {
+  margin: 0.8em auto;
+  font-size: clamp(16px, 2vw, 20px);
+}
+.archive :global(.eg-notice) {
+  margin-top: 24px;
+  padding: 16px clamp(16px, 3vw, 32px);
+  border: 1px solid var(--line);
+}
+.archive :global(.eg-notice .eg-heading) {
+  margin: 0 0 12px;
 }

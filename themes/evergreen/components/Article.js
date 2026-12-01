@@ -6,7 +6,7 @@ import ArticleLock from '@/components/ArticleLock'
 import { uuidToId } from 'notion-utils'
 import dynamic from 'next/dynamic'
 
-import { Rows, Terms } from './Posts'
+import { Rows, Summary, Terms } from './Posts'
 
 const Comment = dynamic(() => import('@/components/Comment'), { ssr: false })
 const ShareBar = dynamic(() => import('@/components/ShareBar'), { ssr: false })
@@ -15,12 +15,19 @@ const WWAds = dynamic(() => import('@/components/WWAds'), { ssr: false })
 export default function Article({
   post,
   lock,
+  checkingGrant,
   validPassword,
   unlockError,
   prev,
   next,
   recommendPosts
 }) {
+  if (lock && checkingGrant)
+    return (
+      <p className="eg-empty" role="status">
+        正在确认阅读权限…
+      </p>
+    )
   if (lock)
     return (
       <ArticleLock validPassword={validPassword} unlockError={unlockError} />
@@ -34,6 +41,7 @@ export default function Article({
           {isPost ? 'ARCHIVE ENTRY' : 'EX LIBRIS'}
         </span>
         <h1>{post.title}</h1>
+        <Summary post={post} />
         {isPost && (
           <div className="eg-terms">
             <time>{post.publishDay}</time>

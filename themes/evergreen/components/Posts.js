@@ -13,6 +13,11 @@ export function Terms({ values, type }) {
   ))
 }
 
+export function Summary({ post }) {
+  const summary = typeof post?.summary === 'string' && post.summary.trim()
+  return summary ? <p className="eg-summary">{summary}</p> : null
+}
+
 export function Rows({ posts = [] }) {
   if (!posts?.length) return <p className="eg-empty">暂无文献</p>
   return (
@@ -20,12 +25,15 @@ export function Rows({ posts = [] }) {
       {posts.map((post) => (
         <li key={post.id || post.href}>
           <time>{post.date?.start_date || post.publishDay}</time>
-          <SmartLink
-            className="eg-post-title"
-            href={post.href || '/' + post.slug}
-          >
-            {post.title}
-          </SmartLink>
+          <div className="eg-entry">
+            <SmartLink
+              className="eg-post-title"
+              href={post.href || '/' + post.slug}
+            >
+              {post.title}
+            </SmartLink>
+            <Summary post={post} />
+          </div>
           <div className="eg-terms">
             <Terms values={post.category} type="category" />
           </div>

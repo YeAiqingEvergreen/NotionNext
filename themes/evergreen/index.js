@@ -43,6 +43,15 @@ export function LayoutIndex({ categoryOptions, latestPosts, posts, notice }) {
         <i lang="en">{siteConfig('EVERGREEN_ENGLISH_TITLE', null, CONFIG)}</i>
         {siteConfig('DESCRIPTION') && <p>{siteConfig('DESCRIPTION')}</p>}
       </header>
+      {notice?.blockMap?.block &&
+        Object.keys(notice.blockMap.block).length > 0 &&
+        !notice.password &&
+        (!notice.status || notice.status === 'Published') && (
+          <section className="eg-notice" aria-label="馆内公告">
+            <Heading level="h2" title="馆内公告" english="NOTICE" />
+            <NotionPage post={notice} />
+          </section>
+        )}
       <section>
         <Heading level="h2" title="馆藏目录" english="Index of Collections" />
         <CollectionGrid categories={categoryOptions} />
@@ -53,12 +62,6 @@ export function LayoutIndex({ categoryOptions, latestPosts, posts, notice }) {
         </Heading>
         <Rows posts={latestPosts ?? posts} />
       </section>
-      {notice?.blockMap && (
-        <details className="eg-toc">
-          <summary>馆内公告</summary>
-          <NotionPage post={notice} />
-        </details>
-      )}
     </>
   )
 }
