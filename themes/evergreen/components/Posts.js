@@ -1,3 +1,4 @@
+import { Reveal } from './Motion'
 import SmartLink from '@/components/SmartLink'
 import { siteConfig } from '@/lib/config'
 import { useRouter } from 'next/router'
@@ -15,7 +16,7 @@ export function Terms({ values, type }) {
 export function Rows({ posts = [] }) {
   if (!posts?.length) return <p className="eg-empty">暂无文献</p>
   return (
-    <ol className="eg-rows">
+    <Reveal as="ol" stagger className="eg-rows">
       {posts.map((post) => (
         <li key={post.id || post.href}>
           <time>{post.date?.start_date || post.publishDay}</time>
@@ -30,7 +31,7 @@ export function Rows({ posts = [] }) {
           </div>
         </li>
       ))}
-    </ol>
+    </Reveal>
   )
 }
 

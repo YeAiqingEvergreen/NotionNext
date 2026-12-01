@@ -1,3 +1,4 @@
+import { SearchDialog } from './Search'
 import SmartLink from '@/components/SmartLink'
 import { siteConfig } from '@/lib/config'
 import AnalyticsBusuanzi from '@/components/AnalyticsBusuanzi'
@@ -97,7 +98,7 @@ export function Header(props) {
             <Algolia {...props} cRef={modal} />
           </>
         ) : (
-          <SmartLink href="/search">检索 ⌕</SmartLink>
+          <SearchDialog />
         )}
       </div>
     </header>

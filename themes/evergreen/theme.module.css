@@ -1,4 +1,10 @@
 .archive {
+  --eg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --eg-enter: 640ms;
+  --eg-page-in: 360ms;
+  --eg-overlay: 240ms;
+  --eg-leave: 160ms;
+  --eg-step: 75ms;
   --paper: #f1ebdd;
   --ink: #34332d;
   --green: #253b30;
@@ -456,10 +462,9 @@
   }
 
   .archive :global(#eg-nav) {
-    display: none;
-  }
-
-  .archive :global(#eg-nav.eg-open) {
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
     display: flex;
     align-items: stretch;
     flex-direction: column;
@@ -468,6 +473,12 @@
     inset: 100% 0 auto;
     padding: 12px 5%;
     background: #253b30;
+  }
+
+  .archive :global(#eg-nav.eg-open) {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
   }
 
   .archive :global(#eg-nav a),
@@ -512,5 +523,177 @@
 @media (max-width: 340px) {
   .archive :global(.eg-grid) {
     grid-template-columns: 1fr;
+  }
+}
+
+.archive :global(.eg-dialog) {
+  margin: auto;
+  padding: 0;
+  width: min(90vw, 32rem);
+  color: var(--ink);
+  background: var(--paper);
+  border: 3px double var(--brass);
+}
+.archive :global(.eg-dialog::backdrop) {
+  background: rgb(22 33 25 / 0.38);
+}
+.archive :global(.eg-search-panel) {
+  padding: clamp(18px, 4vw, 32px);
+}
+.archive :global(.eg-search-panel header) {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.archive :global(.eg-search-panel h2) {
+  font-size: 1.5rem;
+}
+.archive :global(.eg-search-panel .eg-form) {
+  margin-bottom: 0;
+}
+
+@keyframes lift {
+  from {
+    opacity: 0.08;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes ink {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes pageIn {
+  from {
+    opacity: 0.68;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .archive :global(.eg-hero > *) {
+    animation: lift var(--eg-enter) var(--eg-ease) backwards;
+    animation-delay: calc(var(--eg-order, 0) * var(--eg-step));
+  }
+  .archive :global(.eg-hero .eg-kicker) {
+    --eg-order: 1;
+  }
+  .archive :global(.eg-hero h1) {
+    --eg-order: 2;
+  }
+  .archive :global(.eg-hero i) {
+    --eg-order: 3;
+  }
+  .archive :global(.eg-hero p) {
+    --eg-order: 4;
+  }
+  .archive :global(.eg-hero)::before,
+  .archive :global(.eg-hero)::after {
+    animation: ink var(--eg-enter) var(--eg-ease) calc(5 * var(--eg-step))
+      backwards;
+  }
+  .archive :global([data-eg-reveal='entered']) {
+    animation: lift var(--eg-enter) var(--eg-ease)
+      calc(var(--eg-order, 0) * var(--eg-step)) backwards;
+  }
+  .archive :global(.eg-title .eg-plate) {
+    animation: ink var(--eg-enter) var(--eg-ease);
+  }
+  .archive :global(.eg-heading[data-eg-reveal]) {
+    position: relative;
+    border-bottom-color: transparent;
+  }
+  .archive :global(.eg-heading[data-eg-reveal])::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -3px;
+    border-bottom: 3px double var(--brass);
+    animation: rule var(--eg-enter) var(--eg-ease);
+  }
+  .archive :global(.eg-main[data-eg-page='leaving']) {
+    opacity: 0.68;
+    transition: opacity var(--eg-leave) ease-out;
+  }
+  .archive :global(.eg-main[data-eg-page='entered']) {
+    animation: pageIn var(--eg-page-in) var(--eg-ease);
+  }
+  .archive :global(.eg-card) {
+    transition:
+      color var(--eg-overlay),
+      border-color var(--eg-overlay),
+      background-color var(--eg-overlay);
+  }
+  .archive :global(.eg-post-title),
+  .archive :global(#eg-nav a) {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.25em;
+    transition:
+      color var(--eg-overlay),
+      text-decoration-color var(--eg-overlay);
+  }
+  .archive :global(.eg-post-title:hover),
+  .archive :global(#eg-nav a:hover) {
+    text-decoration-color: currentColor;
+  }
+  .archive :global(#eg-nav details)::details-content {
+    opacity: 0;
+    transition:
+      opacity var(--eg-overlay) var(--eg-ease),
+      content-visibility var(--eg-overlay) allow-discrete;
+  }
+  .archive :global(#eg-nav details[open])::details-content {
+    opacity: 1;
+  }
+  .archive :global(#search-wrapper),
+  .archive :global(#search-wrapper [role='dialog']) {
+    transition:
+      opacity var(--eg-overlay) var(--eg-ease),
+      transform var(--eg-overlay) var(--eg-ease),
+      visibility var(--eg-overlay);
+  }
+  .archive :global(#search-wrapper[aria-hidden='true'] [role='dialog']) {
+    transform: translateY(8px);
+  }
+  .archive :global(.eg-dialog),
+  .archive :global(.eg-dialog)::backdrop {
+    opacity: 0;
+    transition:
+      opacity var(--eg-overlay) var(--eg-ease),
+      display var(--eg-overlay) allow-discrete,
+      overlay var(--eg-overlay) allow-discrete;
+  }
+  .archive :global(.eg-dialog[open]),
+  .archive :global(.eg-dialog[open])::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .archive :global(.eg-dialog[open]),
+    .archive :global(.eg-dialog[open])::backdrop {
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .archive :global(#eg-nav) {
+    transform: translateY(-6px);
+    transition:
+      opacity var(--eg-overlay) var(--eg-ease),
+      transform var(--eg-overlay) var(--eg-ease),
+      visibility var(--eg-overlay);
+  }
+  .archive :global(#eg-nav.eg-open) {
+    transform: none;
   }
 }

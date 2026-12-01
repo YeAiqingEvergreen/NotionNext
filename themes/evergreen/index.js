@@ -2,7 +2,8 @@ import SmartLink from '@/components/SmartLink'
 import NotionPage from '@/components/NotionPage'
 import { AdSlot } from '@/components/GoogleAdsense'
 import { siteConfig } from '@/lib/config'
-import { useRouter } from 'next/router'
+import { PageTransition } from './components/Motion'
+import { SearchForm } from './components/Search'
 import CONFIG, { plateFor } from './config'
 import { Header, Footer } from './components/Frame'
 import { CollectionGrid, Heading, Plate } from './components/Collections'
@@ -16,11 +17,11 @@ export function LayoutBase({ children, slotTop, ...props }) {
   return (
     <div id="theme-evergreen" className={styles.archive}>
       <Header {...props} />
-      <main className="eg-main">
+      <PageTransition>
         {slotTop}
         {children}
         <AdSlot type="native" />
-      </main>
+      </PageTransition>
       <Footer />
     </div>
   )
@@ -94,34 +95,10 @@ export function LayoutArchive({ archivePosts = {} }) {
 }
 
 export function LayoutSearch(props) {
-  const router = useRouter()
-  function search(event) {
-    event.preventDefault()
-    const keyword = event.currentTarget.elements.keyword.value.trim()
-    if (keyword)
-      router.push({
-        pathname: '/search/[keyword]',
-        query: {
-          keyword,
-          ...(router.query.theme && { theme: router.query.theme })
-        }
-      })
-  }
   return (
     <>
       <Heading title="检索馆藏" english="Catalogue Search" />
-      <form role="search" className="eg-form" onSubmit={search}>
-        <input
-          key={props.keyword}
-          type="search"
-          name="keyword"
-          aria-label="检索关键词"
-          placeholder="输入关键词"
-          defaultValue={props.keyword}
-          required
-        />
-        <button>检索</button>
-      </form>
+      <SearchForm keyword={props.keyword} />
       {props.keyword && (
         <>
           <p>

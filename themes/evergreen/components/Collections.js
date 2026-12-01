@@ -1,3 +1,4 @@
+import { Reveal } from './Motion'
 import SmartLink from '@/components/SmartLink'
 import { plateFor } from '../config'
 
@@ -8,13 +9,13 @@ export function Heading({
   level: HeadingTag = 'h1'
 }) {
   return (
-    <header className="eg-heading">
+    <Reveal as="header" className="eg-heading">
       <div>
         <HeadingTag>{title}</HeadingTag>
         {english && <i lang="en">{english}</i>}
       </div>
       {children}
-    </header>
+    </Reveal>
   )
 }
 
@@ -32,7 +33,7 @@ export function Plate({ name }) {
 
 export function CollectionGrid({ categories = [] }) {
   return (
-    <div className="eg-grid">
+    <Reveal stagger className="eg-grid">
       {categories?.map(({ name, count }, index) => (
         <SmartLink
           className="eg-card"
@@ -51,6 +52,6 @@ export function CollectionGrid({ categories = [] }) {
           </span>
         </SmartLink>
       ))}
-    </div>
+    </Reveal>
   )
 }
