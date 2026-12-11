@@ -78,7 +78,7 @@ function Introduction() {
             loading="lazy"
           />
           <img
-            src={editorialAsset('manuscript.webp')}
+            src={editorialAsset('pen-detail.webp')}
             alt=""
             width="400"
             height="400"
