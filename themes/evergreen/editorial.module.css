@@ -567,7 +567,9 @@
     min-height: min(610px, 76svh);
   }
   .edition :global(.eg-masthead h1 span[lang="en"]) {
-    font-size: clamp(3.35rem, 13vw, 5.55rem);
+    font-size: clamp(2.5rem, 12.5vw, 5.55rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
   }
   .edition :global(.eg-intro-grid),
   .edition :global(.eg-journal-grid) {
