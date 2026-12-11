@@ -109,20 +109,38 @@ export function Footer() {
   const year = new Date().getFullYear()
   const since = siteConfig('SINCE')
   return (
-    <footer className="eg-footer">
-      <div>
-        © {Number(since) < year && since ? since + '–' : ''}
-        {year} {siteConfig('AUTHOR')}
+    <footer className="eg-footer eg-bleed">
+      <div className="eg-colophon">
+        <img src="/evergreen/seal.svg" alt="" width="94" height="78" />
+        <div>
+          <SmartLink href="/" lang="en">
+            {siteConfig('EVERGREEN_ENGLISH_TITLE', null, CONFIG)}
+          </SmartLink>
+          <p>{siteConfig('TITLE')}</p>
+        </div>
+        <img
+          src="/evergreen/bough.svg"
+          alt=""
+          width="220"
+          height="244"
+          loading="lazy"
+        />
       </div>
-      <a href="https://github.com/notionnext-org/NotionNext">
-        NotionNext {siteConfig('VERSION')}
-      </a>
-      {siteConfig('BEI_AN') && (
-        <a href={siteConfig('BEI_AN_LINK')}>{siteConfig('BEI_AN')}</a>
-      )}
-      <BeiAnGongAn />
-      {siteConfig('ANALYTICS_BUSUANZI_ENABLE') && <AnalyticsBusuanzi />}
-      <DarkModeButton />
+      <div className="eg-footer-links">
+        <div>
+          © {Number(since) < year && since ? since + '–' : ''}
+          {year} {siteConfig('AUTHOR')}
+        </div>
+        <a href="https://github.com/notionnext-org/NotionNext">
+          NotionNext {siteConfig('VERSION')}
+        </a>
+        {siteConfig('BEI_AN') && (
+          <a href={siteConfig('BEI_AN_LINK')}>{siteConfig('BEI_AN')}</a>
+        )}
+        <BeiAnGongAn />
+        {siteConfig('ANALYTICS_BUSUANZI_ENABLE') && <AnalyticsBusuanzi />}
+        <DarkModeButton />
+      </div>
     </footer>
   )
 }

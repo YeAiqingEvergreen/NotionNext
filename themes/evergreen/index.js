@@ -1,21 +1,29 @@
 import SmartLink from '@/components/SmartLink'
-import NotionPage from '@/components/NotionPage'
 import { AdSlot } from '@/components/GoogleAdsense'
 import { siteConfig } from '@/lib/config'
 import { PageTransition } from './components/Motion'
 import { SearchForm } from './components/Search'
+import Editorial from './components/Editorial'
 import CONFIG, { plateFor } from './config'
 import { Header, Footer } from './components/Frame'
-import { CollectionGrid, Heading, Plate } from './components/Collections'
+import {
+  CollectionGrid,
+  Heading,
+  CollectionPhoto
+} from './components/Collections'
 import { PostList, Rows } from './components/Posts'
 import Article from './components/Article'
 import styles from './theme.module.css'
+import editorial from './editorial.module.css'
 
 export { CONFIG as THEME_CONFIG, Article as LayoutSlug }
 
 export function LayoutBase({ children, slotTop, ...props }) {
   return (
-    <div id="theme-evergreen" className={styles.archive}>
+    <div
+      id="theme-evergreen"
+      className={styles.archive + ' ' + editorial.edition}
+    >
       <Header {...props} />
       <PageTransition>
         {slotTop}
@@ -27,51 +35,16 @@ export function LayoutBase({ children, slotTop, ...props }) {
   )
 }
 
-export function LayoutIndex({ categoryOptions, latestPosts, posts, notice }) {
-  return (
-    <>
-      <header className="eg-hero">
-        <img
-          className="eg-seal"
-          src="/evergreen/seal.svg"
-          alt=""
-          width="94"
-          height="78"
-        />
-        <span className="eg-kicker">A PRIVATE ARCHIVE</span>
-        <h1>{siteConfig('TITLE')}</h1>
-        <i lang="en">{siteConfig('EVERGREEN_ENGLISH_TITLE', null, CONFIG)}</i>
-        {siteConfig('DESCRIPTION') && <p>{siteConfig('DESCRIPTION')}</p>}
-      </header>
-      {notice?.blockMap?.block &&
-        Object.keys(notice.blockMap.block).length > 0 &&
-        !notice.password &&
-        (!notice.status || notice.status === 'Published') && (
-          <section className="eg-notice" aria-label="馆内公告">
-            <Heading level="h2" title="馆内公告" english="NOTICE" />
-            <NotionPage post={notice} />
-          </section>
-        )}
-      <section>
-        <Heading level="h2" title="馆藏目录" english="Index of Collections" />
-        <CollectionGrid categories={categoryOptions} />
-      </section>
-      <section>
-        <Heading level="h2" title="近期手记" english="Recent Accessions">
-          <SmartLink href="/archive">全部文章 ⟶</SmartLink>
-        </Heading>
-        <Rows posts={latestPosts ?? posts} />
-      </section>
-    </>
-  )
-}
+export { Editorial as LayoutIndex }
 
 export function LayoutPostList(props) {
   const { category, tag, postCount } = props
   return (
     <>
-      <header className="eg-title">
-        {category && <Plate name={category} />}
+      <header
+        className={category ? 'eg-title eg-category-masthead' : 'eg-title'}
+      >
+        {category && <CollectionPhoto name={category} />}
         <span className="eg-kicker">
           {category ? plateFor(category)[0] || 'Collection' : 'Archive Index'}
         </span>

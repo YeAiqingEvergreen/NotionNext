@@ -19,14 +19,17 @@ export function Heading({
   )
 }
 
-export function Plate({ name }) {
+export function CollectionPhoto({ name }) {
+  const plate = plateFor(name)[1]
+  const image = plate === 'sprig' ? 'herbarium' : plate
   return (
     <img
-      className="eg-plate"
-      src={'/evergreen/' + plateFor(name)[1] + '.svg'}
+      className="eg-collection-photo"
+      src={'/evergreen/editorial/' + image + '.webp'}
       alt=""
-      width="240"
-      height="116"
+      width="400"
+      height="400"
+      loading="lazy"
     />
   )
 }
@@ -34,22 +37,23 @@ export function Plate({ name }) {
 export function CollectionGrid({ categories = [] }) {
   return (
     <Reveal stagger className="eg-grid">
-      {categories?.map(({ name, count }, index) => (
+      {categories?.map(({ name, count }) => (
         <SmartLink
           className="eg-card"
           key={name}
           href={'/category/' + encodeURIComponent(name)}
         >
-          <div className="eg-card-meta">
-            <span>COLL. {String(index + 1).padStart(2, '0')}</span>
-            <span>{count} 篇</span>
+          <div className="eg-card-photo">
+            <CollectionPhoto name={name} />
           </div>
-          <Plate name={name} />
-          <h3>{name}</h3>
-          <i lang="en">{plateFor(name)[0]}</i>
-          <span className="eg-access">
-            查阅馆藏 <span aria-hidden="true">⟶</span>
-          </span>
+          <div className="eg-card-caption">
+            <span className="eg-card-meta">{count} 篇</span>
+            <h3>{name}</h3>
+            {plateFor(name)[0] && <i lang="en">{plateFor(name)[0]}</i>}
+            <span className="eg-access" aria-hidden="true">
+              ⟶
+            </span>
+          </div>
         </SmartLink>
       ))}
     </Reveal>
