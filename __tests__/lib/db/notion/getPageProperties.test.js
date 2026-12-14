@@ -2,7 +2,8 @@
  * @jest-environment node
  */
 
-import { adjustPageProperties } from '@/lib/db/notion/getPageProperties'
+import { getTextContent } from 'notion-utils'
+import getPageProperties, { adjustPageProperties } from '@/lib/db/notion/getPageProperties'
 
 jest.mock('notion-utils', () => ({
   getDateValue: jest.fn(),
@@ -15,6 +16,12 @@ jest.mock('@/lib/db/notion/getNotionAPI', () => ({
     getUsers: jest.fn()
   }
 }))
+
+it.each(['Summary', 'summary', '摘要'])('reads %s without losing line breaks', async name => {
+  getTextContent.mockReturnValueOnce('  one\ntwo  ')
+  const page = await getPageProperties('id', { created_time: 1, properties: { col: [['text']] } }, { col: { type: 'text', name } })
+  expect(page.summary).toBe('one\ntwo')
+})
 
 describe('adjustPageProperties', () => {
   it('uses category mapping for pages only when the page category is mapped', () => {

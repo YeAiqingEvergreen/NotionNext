@@ -20,7 +20,7 @@ afterEach(() => {
 
 it('remembers precisely one article until expiry and revokes on password change', () => {
   const cookie = issuePostGrant(post, post, locale, now)
-  expect(cookie).toMatch(/; HttpOnly; SameSite=Lax; Max-Age=604800; Secure$/)
+  expect(cookie).toMatch(/; HttpOnly; SameSite=Lax; Secure$/)
   expect(cookie).not.toContain(post.password)
   const token = cookie.split(';')[0].split('=')[1]
   expect(verifyPostGrant(token, post, post, locale, now + 604799999)).toBe(true)
@@ -32,5 +32,9 @@ it('remembers precisely one article until expiry and revokes on password change'
 })
 it('supports a server-configured lifetime', () => {
   process.env.POST_GRANT_DAYS = '3'
-  expect(issuePostGrant(post, post, locale, now)).toContain('Max-Age=259200')
+  const cookie = issuePostGrant(post, post, locale, now)
+  expect(cookie).not.toMatch(/Expires=|Max-Age=/i)
+  const token = cookie.split(';')[0].split('=')[1]
+  expect(verifyPostGrant(token, post, post, locale, now + 259199999)).toBe(true)
+  expect(verifyPostGrant(token, post, post, locale, now + 259200000)).toBe(false)
 })

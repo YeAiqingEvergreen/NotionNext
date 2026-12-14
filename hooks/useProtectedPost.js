@@ -43,6 +43,7 @@ export default function useProtectedPost(
           `${router.basePath || ''}/api/post/unlock`,
           {
             method: 'POST',
+            credentials: 'same-origin',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               postId: initialPost.id,
