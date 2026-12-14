@@ -230,7 +230,7 @@
   font: 400 clamp(52px, 5.6vw, 96px)/0.99 var(--latin);
   letter-spacing: -0.035em;
   text-transform: uppercase;
-  margin: 34px 0;
+  margin: 32px 0;
 }
 .edition:global(#theme-cabinet) :global(.cab-copy h2 em) {
   font: 400 1.22em/1.18 var(--script);
@@ -243,6 +243,12 @@
   white-space: pre-line;
   line-height: 2.1;
   font-size: 17px;
+}
+.edition:global(#theme-cabinet) :global(.cab-copy .cab-inventory) {
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  color: #d8cead;
+  margin-top: 10px;
 }
 .edition:global(#theme-cabinet) :global(.cab-sign) {
   color: #dac096;
@@ -329,6 +335,8 @@
   transform: rotate(-22deg);
   position: absolute;
   top: -2.4%;
+  z-index: 2;
+  pointer-events: none;
   left: 2%;
   filter: drop-shadow(4px 12px 6px #483c2d47);
 }
@@ -515,6 +523,8 @@
 .edition:global(#theme-cabinet) :global(.cab-feature-image) {
   display: block;
   aspect-ratio: 1.68;
+  background-position: 45% 36%;
+  background-size: cover;
   overflow: hidden;
 }
 .edition:global(#theme-cabinet) :global(.cab-feature-image img) {
@@ -875,7 +885,7 @@
     height: 40px;
   }
   .edition:global(#theme-cabinet) :global(.cab-specimen) {
-    top: -5%;
+    top: -42px;
   }
 }
 @media (max-width: 670px) {
@@ -943,7 +953,7 @@
   }
   .edition:global(#theme-cabinet) :global(.cab-specimen) {
     width: 24%;
-    top: -8.5%;
+    top: -82px;
     left: 1%;
   }
   .edition:global(#theme-cabinet) :global(.cab-heading span[lang]) {

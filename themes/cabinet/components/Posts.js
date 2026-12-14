@@ -21,7 +21,9 @@ export function Summary({ post }) {
 export function Cover({ post, fallback }) {
   const [failed, setFailed] = useState(null)
   const url = post.pageCoverThumbnail || post.pageCover
-  const src = (url !== failed && url) || fallback
+  // Legacy random-image URLs can also be nested inside a Notion proxy URL.
+  const placeholder = /source\.unsplash\.com/i.test(url)
+  const src = (!placeholder && url !== failed && url) || fallback
   return src ? (
     <img src={src} alt='' loading='lazy' onError={() => setFailed(url)} />
   ) : null

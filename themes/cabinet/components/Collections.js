@@ -38,8 +38,7 @@ export function CollectionPhoto({ name }) {
 export function CollectionGrid({ categories, emptyCategories = [] }) {
   const options = new Map(categories?.map(c => [c.name, c]))
   for (const name of emptyCategories) {
-    if (plates.has(name) && !options.has(name))
-      options.set(name, { name, count: 0 })
+    if (!options.has(name)) options.set(name, { name, count: 0 })
   }
   const names = [...new Set([...plates.keys(), ...options.keys()])].filter(n =>
     options.has(n)

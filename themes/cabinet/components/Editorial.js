@@ -41,7 +41,7 @@ function Masthead() {
   )
 }
 
-function Introduction({ links, description }) {
+function Introduction({ links, description, categories }) {
   const link =
     links.find(
       l =>
@@ -59,6 +59,14 @@ function Introduction({ links, description }) {
             <em>Proprietor</em>
           </h2>
           {description && <p>{description}</p>}
+          {!!categories?.length && (
+            <p className='cab-inventory'>
+              <SmartLink href='/category'>
+                {categories.length} 个馆藏栏目
+              </SmartLink>
+              　·　<SmartLink href='/archive'>按年月查阅手记</SmartLink>
+            </p>
+          )}
           <span className='cab-sign' lang='en'>
             Evergreen
           </span>
@@ -126,6 +134,7 @@ function Journal({ posts }) {
           <Reveal as='article' className='cab-lead'>
             <SmartLink
               className='cab-feature-image'
+              style={{ backgroundImage: 'url(' + desk.journal + ')' }}
               href={featured.href || '/' + featured.slug}
               aria-label={featured.title}
             >
@@ -172,6 +181,7 @@ export default function Editorial({
       <Masthead />
       <Introduction
         links={[...(customMenu || []), ...(customNav || [])]}
+        categories={categoryOptions}
         description={siteInfo?.description || siteConfig('DESCRIPTION')}
       />
       <section id='collections' className='cab-gallery'>

@@ -91,7 +91,7 @@ export function Header(props) {
   const menu = siteConfig('CUSTOM_MENU')
     ? props.customMenu || []
     : standard.concat(props.customNav || [])
-  const links = [...menu]
+  const links = [...menu] // Preserve Notion menus and their nested links.
   for (const item of standard.slice(0, 2))
     if (item.show && !menu.some(m => m.href === item.href && m.show))
       links.splice(1, 0, item)
