@@ -127,7 +127,16 @@ function Journal({ posts }) {
   return (
     <section className='cab-journal'>
       <div className='cab-inner'>
-        <Heading level='h2' title='近期手记' english='Recent Entries' />
+        <Heading level='h2' title='近期手记' english='Recent Entries'>
+          <img
+            className='cab-watch'
+            src={desk.watch}
+            width='420'
+            height='420'
+            alt=''
+            loading='lazy'
+          />
+        </Heading>
         {featured ? (
           <Reveal as='article' className='cab-lead'>
             <SmartLink
@@ -184,7 +193,12 @@ export default function Editorial({
       />
       <section id='collections' className='cab-gallery'>
         <div className='cab-inner'>
-          <img src={desk.morpho} className='cab-specimen' loading='lazy' alt='' />
+          <img
+            src={desk.morpho}
+            className='cab-specimen'
+            loading='lazy'
+            alt=''
+          />
           <Heading title='馆藏目录' level='h2' english='The Collections' />
           <CollectionGrid
             categories={categoryOptions}

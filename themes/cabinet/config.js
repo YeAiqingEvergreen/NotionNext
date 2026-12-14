@@ -12,6 +12,7 @@ export const desk = {
   detail: photo('pen-detail'),
   study: photo('drawer'),
   journal: photo('folio'),
+  watch: image('pocket-watch'),
   seal: image('wax'),
   flower: image('rose'),
   morpho: image('morpho')

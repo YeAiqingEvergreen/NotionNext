@@ -500,10 +500,22 @@
   padding: var(--space) 0;
 }
 .edition:global(#theme-cabinet) :global(.cab-journal .cab-heading) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(16%, 182px);
+  gap: 3%;
+  align-items: center;
   text-align: left;
   border-bottom: 1px solid var(--brass);
   padding-bottom: 24px;
   margin-bottom: 40px;
+}
+.edition:global(#theme-cabinet) :global(.cab-watch) {
+  width: 100%;
+  height: auto;
+  margin-block: -15%;
+  transform: translateY(12%) rotate(-8deg);
+  filter: saturate(0.78) drop-shadow(2px 6px 4px #39220b42);
+  pointer-events: none;
 }
 .edition:global(#theme-cabinet) :global(.cab-lead) {
   display: grid;
@@ -978,8 +990,13 @@
     font-size: 16px;
   }
   .edition:global(#theme-cabinet) :global(.cab-journal .cab-heading) {
+    grid-template-columns: minmax(0, 1fr) min(23%, 108px);
     margin-bottom: 22px;
     padding-bottom: 14px;
+  }
+  .edition:global(#theme-cabinet)
+    :global(.cab-journal .cab-heading span[lang]) {
+    font-size: min(8.4vw, 54px);
   }
   .edition:global(#theme-cabinet) :global(.cab-feature-image) {
     margin-bottom: 18px;
