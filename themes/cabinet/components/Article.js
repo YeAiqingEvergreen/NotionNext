@@ -46,7 +46,7 @@ export default function Article({
   return (
     <article className='eg-reader'>
       <header className='eg-title'>
-        <img src={desk.moth} alt='' className='cab-emblem' />
+        <img src={desk.morpho} alt='' className='cab-emblem' />
         <span className='eg-kicker'>
           {isPost ? 'ARCHIVE ENTRY' : 'EX LIBRIS'}
         </span>

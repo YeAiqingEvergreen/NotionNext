@@ -14,8 +14,7 @@ export const desk = {
   journal: photo('folio'),
   seal: image('wax'),
   flower: image('rose'),
-  crystal: image('fluorite'),
-  moth: image('moth')
+  morpho: image('morpho')
 }
 
 // Caption, photograph, frame, focal point. The catalogue itself comes from Notion.

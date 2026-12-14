@@ -5,7 +5,7 @@
 - 栏目照片按 `themes/cabinet/config.js` 映射到 curtain、garden、library、manuscript、ruins、scroll。herbarium、drawer、pen-detail 用于拼贴，folio 为站主指定的怀表手记照片。原文件均未替换。
 - Cormorant Garamond（Christian Thalmann，拉丁字形，400–600）和 Pinyon Script（Nicole Fally，拉丁字形，400）沿用已随站点分发的 WOFF2。[Cormorant 授权](../evergreen/editorial/Cormorant-OFL.txt) · [Pinyon 授权](../evergreen/editorial/Pinyon-OFL.txt)。两者为 SIL OFL 1.1，可嵌入网页、随项目再分发，需保留版权声明与授权文件。中文由设备上的宋体、明体或系统衬线体渲染。
 - 本目录全部具象图案均于 2026-12-14 使用 OpenAI ImageGen 为本项目生成，由本项目使用，适用生成服务条款，不标为公共领域作品。无额外第三方素材署名要求。原始生成 PNG 见工作目录中的美术底稿，网页使用 WebP。grain.webp 为程序生成的平铺灰阶颗粒。
-- 首屏用 office.webp 及窄屏取景 office-narrow.webp，框饰用 rococo、oval、arch、walnut 的透明 WebP，标本用 rose、moth、fluorite、wax 的透明 WebP。
+- 首屏用 office.webp 及窄屏取景 office-narrow.webp，框饰用 rococo、oval、arch、walnut 的透明 WebP，标本用 rose、morpho（大蓝闪蝶）、wax 的透明 WebP。
 
 ## 生成记录
 ### 办公室
@@ -16,6 +16,10 @@ Generate a cinematic FINE ART PHOTOGRAPH, extra wide landscape 16:9 edge to edge
 
 Transparent background production asset atlas for an art museum. EXACTLY FOUR completely separate antique picture frame cutouts in a 2 by 2 GRID, one centered in EACH QUADRANT with comfortable clear margins, equal size, NO overlapping and nothing cut off. Square canvas. Each is an EMPTY frame photographed absolutely straight on, orthographic, straight and level. Openings and outside areas fully transparent. TOP LEFT: exquisitely carved Rococo rectangular gilt wood frame with elaborate acanthus relief, landscape horizontal opening. TOP RIGHT: vertical oval ornate 19th century gilded bronze portrait frame with scrolling floral crest. BOTTOM LEFT: a vertical rounded-top arch shaped Florentine frame with fluted antique gold sides and flat base. BOTTOM RIGHT: dark walnut wood almost square rectangular frame, stepped edges with detailed dull gold filigree in corners and a thin beaded gold inner lip. Beautiful tactile real antiques from a private collection, restrained oxidized antique brass, realistic warm highlights, dark patina, sharp photographic clarity. NO PICTURES, no matboard, no text, no wall, no props, no hard cast shadows, only the four separate hollow frame objects.
 
-### 标本
+### 蔷薇与火漆
 
-Square transparent asset sheet, 2 by 2 grid, four SEPARATE isolated meticulously hand-engraved natural history specimens, exactly one per quadrant. Equal padding all round each, no lines between, absolutely no overlap. Upper LEFT: a slender curving flowering stem of antique wild roses with detailed leaves, buds and two open ivory flowers, a botanical etching in a single ink, extremely fine dark brown crosshatching. Upper RIGHT: elegant pale cream and umber patterned emperor moth seen from above wings fully spread, hand tinted Victorian lithograph, bilateral. Lower LEFT: natural translucent cluster of smoky violet and pale celadon fluorite crystals with jagged intersecting cubic faces engraved with exquisite detail in muted grey-green, violet, tan. Lower RIGHT: realistic round dark oxblood red sealing wax impression with an ornate raised botanical sprig sunk in the middle and a rippled blob edge, light coming from left. Four individual beautiful genuine engraved museum cut-outs, each framed entirely within its quadrant, no labels or letters, no paper background or texture outside the objects. Leave empty gutters at the horizontal and vertical center. Alpha transparency.
+取自原生成素材表中的左上和右下图案，仅发布独立的透明 WebP。
+
+### 大蓝闪蝶
+
+One exquisite full spread male great blue morpho butterfly (大蓝闪蝶, Morpho menelaus), an isolated, historically accurate natural history collection specimen, straight-on dorsal view. A single symmetrical butterfly with wings fully open flat, in the finest 19th-century hand-colored naturalist lithography, almost lifelike, engraved fine ink details and scale texture, iridescent sapphire, rich metallic cobalt and luminous azure structural blue across the broad upper wings and round lower wings, narrow deep brown-black wing rims, tiny subtle ivory flecks at apices, dark slim body and two slender club-tipped antennae. Broad angular pointed forewings. No eyespots on top, no tails, no feathers. Clearly legible at small size against dark backgrounds; richly colored in true natural blues. Transparent background, no plaque, no pins, no cast shadow, no lettering or labels or other objects. Landscape 3:2 canvas. Fit the entire insect, antennae and all fringes inside canvas, with narrow margins.
